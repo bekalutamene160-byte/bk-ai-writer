@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BK AI SaaS</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            width: 600px;
+            margin: auto;
+            margin-top: 50px;
+            padding: 20px;
+            background: #111827;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            width: 95%;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            text-align: left;
+            background: #1f2937;
+            padding: 10px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2>🚀 BK AI SaaS</h2>
+
+    <input id="user" placeholder="username">
+    <input id="topic" placeholder="enter topic">
+
+    <button onclick="generate()">Generate Post</button>
+    <button onclick="loadHistory()">Load History</button>
+
+    <pre id="output"></pre>
+
+</div>
+
+<script>
+
+async function generate() {
+    const res = await fetch("/generate", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: user.value,
+            topic: topic.value
+        })
+    });
+
+    const data = await res.json();
+    output.innerText = data.content;
+}
+
+async function loadHistory() {
+    const res = await fetch(`/history/${user.value}`);
+    const data = await res.json();
+
+    output.innerText = JSON.stringify(data.history, null, 2);
+}
+
+</script>
+
+</body>
+</html>
